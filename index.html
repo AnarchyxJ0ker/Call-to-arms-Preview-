@@ -234,7 +234,7 @@ $("newBtn").addEventListener("click",()=>show("newScreen"));
 $("codexBtn").addEventListener("click",()=>show("codexScreen"));
 $("continueBtn").addEventListener("click",()=>{const save=getSave();if(save){$("continueText").textContent="Campaign save found. The playable campaign will be connected here.";show("continueScreen")}});
 $("beginBtn").addEventListener("click",()=>{localStorage.setItem("cta-save",JSON.stringify({started:true,location:"Opening Settlement",createdAt:new Date().toISOString()}));refresh();$("continueText").textContent="Your campaign has been initialized. The opening sequence and gameplay will be connected here.";show("continueScreen")});
-["backNew","backCodex","backContinue"].forEach(id=>$(id).addEventListener("click",()=>show(null)));
+["backNew","backContinue"].forEach(id=>{const button=$(id);if(button)button.addEventListener("click",()=>show(null));});
 refresh();
 
 const codexTabs=[...document.querySelectorAll(".codex-art-tab")];
