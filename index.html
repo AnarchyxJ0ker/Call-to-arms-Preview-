@@ -31,6 +31,50 @@ button:disabled .ico{display:none}
 .screen{position:absolute;inset:0;display:none;place-items:center;background:#060c16d9;padding:24px}.screen.active{display:grid}.dialog{width:min(560px,100%);padding:28px;background:linear-gradient(145deg,#1c2633,#0b111b);border:4px ridge #a77a43;box-shadow:0 12px 40px #000;color:#ead7b6;text-align:center}.dialog h2{color:#e2b56d;font-weight:normal;font-size:32px;margin:0 0 12px}.dialog p{line-height:1.6;color:#c6c0b5}.dialog button{text-align:center;color:#f0dfbd;background:linear-gradient(#4a3524,#171923);border:2px ridge #b88748;padding:12px;text-indent:0;box-shadow:0 3px 10px #000}.dialog .secondary{font-size:16px}
 .footer{display:none!important;position:absolute;right:24px;bottom:18px;color:#b6a27f;font-size:10px;letter-spacing:.2em;text-shadow:1px 2px #000}
 @media(max-width:650px){.frame{min-height:0;width:min(100vw,177.7778vh);}.crest{left:14px;top:16px;padding:7px 12px 7px 8px}.lion{width:43px;height:48px;font-size:28px}h1{font-size:25px}.tagline{font-size:8px}.compass{right:18px;top:90px;width:60px;height:60px}.compass:before{font-size:38px}.menu{left:1.8%;bottom:4.2%;width:18.8%;height:25.8%}button{padding:12px;font-size:18px}.footer{display:none}}
+ 
+.codex-screen{display:none;place-items:stretch;background:rgba(3,8,15,.94);padding:clamp(8px,2vw,28px);overflow:auto;font-family:Georgia,"Times New Roman",serif}
+.codex-screen.active{display:grid}
+.codex-shell{width:min(1500px,100%);min-height:min(850px,calc(100vh - 32px));margin:auto;display:flex;flex-direction:column;padding:clamp(12px,1.5vw,24px);background:linear-gradient(135deg,#d9c39a,#b99b6d 48%,#d4bd91);color:#302416;border:7px ridge #8c6135;box-shadow:0 0 0 3px #21170f,0 18px 55px #000;position:relative}
+.codex-shell:before{content:"";position:absolute;inset:7px;border:1px solid #75512e;pointer-events:none}
+.codex-header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #72502d;padding:4px 8px 14px;position:relative;z-index:1}
+.codex-kicker{font: bold 10px Georgia,serif;letter-spacing:.22em;color:#76512c}
+.codex-header h2{font-size:clamp(24px,3vw,42px);letter-spacing:.1em;margin:3px 0 0;color:#3a2818;text-shadow:1px 1px #f0dfb6}
+.codex-close{width:42px;height:42px;flex:0 0 42px;border:3px ridge #93683b;background:linear-gradient(#4b3422,#171923);color:#e9c58b;font-size:22px;cursor:pointer}
+.codex-layout{display:grid;grid-template-columns:clamp(130px,15%,205px) 1fr;gap:14px;flex:1;min-height:0;padding-top:14px;position:relative;z-index:1}
+.codex-main-tabs{display:flex;flex-direction:column;gap:7px;border-right:3px double #8a633b;padding:4px 12px 4px 2px}
+.codex-tab{min-height:52px;text-align:left;padding:9px 10px;background:linear-gradient(110deg,#403326,#1b1d20);border:2px ridge #997044;color:#e8d1a7;font: bold 14px Georgia,serif;letter-spacing:.03em;cursor:pointer;box-shadow:inset 0 0 0 1px #080b0f}
+.codex-tab span{margin-left:7px}
+.codex-tab.active,.codex-tab:hover{background:linear-gradient(110deg,#876037,#3d2b1e);border-color:#e0b56f;color:#fff0cf}
+.codex-content{display:flex;flex-direction:column;min-width:0;min-height:0}
+.codex-section-heading{display:flex;align-items:end;justify-content:space-between;padding:0 6px 10px;border-bottom:1px solid #8b6941}
+.codex-section-heading h3{margin:2px 0 0;font-size:clamp(21px,2.4vw,32px);color:#352416}
+.codex-count{font:bold 10px Georgia,serif;letter-spacing:.13em;color:#70502f}
+.codex-workspace{display:grid;grid-template-columns:clamp(145px,19%,220px) minmax(170px,1fr) minmax(220px,29%);gap:12px;flex:1;min-height:0;padding-top:12px}
+.codex-regions,.codex-grid-wrap,.codex-detail{border:3px ridge #9a7145;background:linear-gradient(145deg,rgba(239,222,184,.9),rgba(194,165,117,.92));box-shadow:inset 0 0 0 2px rgba(90,59,30,.16),0 3px 8px #684a2a55;min-height:300px}
+.codex-regions{padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.codex-subtitle,.codex-grid-label{font:bold 10px Georgia,serif;letter-spacing:.16em;color:#72502d;padding:3px 4px 8px;border-bottom:1px solid #a38459;margin-bottom:3px}
+.region-filter{background:linear-gradient(90deg,#d7c29a,#c6ad7e);border:1px solid #927044;color:#3b2a1b;text-align:left;padding:9px 10px;font:14px Georgia,serif;cursor:pointer}
+.region-filter:hover,.region-filter.selected{background:linear-gradient(90deg,#76512f,#4b3422);color:#f3d8a7;border-color:#e0b875}
+.region-filter.unaffiliated{margin-top:auto;border-style:dashed}
+.codex-grid-wrap{position:relative;padding:12px;display:flex;flex-direction:column;min-width:0}
+.codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px;overflow:auto;padding:4px;align-content:start}
+.codex-grid:empty{display:none}
+.codex-empty{flex:1;display:grid;place-items:center;text-align:center;color:#775b39;font:italic 14px Georgia,serif;min-height:160px}
+.codex-detail{padding:18px 15px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#4a3520}
+.detail-ornament{font-size:40px;color:#92683a;text-shadow:1px 1px #f3dfb6}
+.detail-placeholder-title{font:bold 13px Georgia,serif;letter-spacing:.18em;margin-top:8px}
+.codex-detail p{font:italic 14px/1.55 Georgia,serif;color:#6a5134}
+.detail-rule{width:80%;border-top:3px double #987348;margin:10px 0}
+.detail-meta{font:bold 10px Georgia,serif;letter-spacing:.1em;color:#7a5832}
+.detail-placeholder-note{font:12px/1.5 Georgia,serif;color:#725b3c;margin-top:18px}
+.codex-footer{display:flex;justify-content:space-between;gap:12px;padding:12px 7px 0;margin-top:12px;border-top:3px double #72502d;font:bold 9px Georgia,serif;letter-spacing:.13em;color:#70502f}
+.codex-tile{min-height:86px;border:2px ridge #967044;background:linear-gradient(145deg,#5b4831,#1c2730);color:#f0d6a7;font: bold 12px Georgia,serif;cursor:pointer;text-shadow:1px 2px #160f08;display:flex;align-items:end;justify-content:center;padding:8px;position:relative;overflow:hidden}
+.codex-tile:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#d9b87555,transparent 65%);pointer-events:none}
+.codex-tile:hover,.codex-tile.selected{border-color:#f0ca80;filter:brightness(1.16)}
+.codex-tile span{position:relative}
+.codex-placeholder-tile{min-height:75px;border:2px ridge #9a7145;background:rgba(110,78,43,.12)}
+@media(max-width:900px){.codex-workspace{grid-template-columns:145px minmax(150px,1fr)}.codex-detail{grid-column:1/-1;min-height:180px}.codex-regions{min-height:250px}.codex-main-tabs{padding-right:7px}.codex-tab{font-size:12px;padding:8px 6px}}
+@media(max-width:560px){.codex-screen{padding:3px}.codex-shell{padding:10px;min-height:calc(100vh - 6px)}.codex-layout{grid-template-columns:1fr}.codex-main-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-right:0;border-bottom:3px double #8a633b;padding:0 0 9px}.codex-tab{text-align:center;min-height:44px;font-size:11px}.codex-tab span{display:block;margin:3px 0 0}.codex-workspace{grid-template-columns:112px minmax(0,1fr)}.codex-regions{padding:8px 6px}.region-filter{font-size:11px;padding:7px 5px}.codex-grid-wrap{padding:8px}.codex-detail{grid-column:1/-1}.codex-footer span:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -82,7 +126,52 @@ button:disabled .ico{display:none}
 <button id="codexBtn"><span class="ico">▤</span>Compendium</button>
 <div class="status" id="saveStatus">No saved campaign found</div></nav>
 <section class="screen" id="newScreen"><div class="dialog"><h2>A New Campaign</h2><p>The King's banners are rising over the English lands. Your home will not remain untouched. Gather your first recruit, build your Garrison and answer the call to arms.</p><p><small>Campaign introduction placeholder — story and character creation will be added next.</small></p><button id="beginBtn">Begin Campaign</button><button class="secondary" id="backNew">Return to Main Menu</button></div></section>
-<section class="screen" id="codexScreen"><div class="dialog"><h2>The Compendium</h2><p>Your field guide to the soldiers, regions and doctrines of the known world.</p><p><small>The full region selector, unit grid and historical entries will be built next.</small></p><button id="backCodex">Return to Main Menu</button></div></section>
+<section class="screen codex-screen" id="codexScreen">
+  <div class="codex-shell">
+    <header class="codex-header">
+      <div><div class="codex-kicker">FIELD ARCHIVES · THE KNOWN WORLD</div><h2>THE COMPENDIUM</h2></div>
+      <button class="codex-close" id="closeCodex" aria-label="Return to main menu">✕</button>
+    </header>
+    <div class="codex-layout">
+      <nav class="codex-main-tabs" aria-label="Compendium categories">
+        <button class="codex-tab active" data-tab="units">⚔ <span>Units</span></button>
+        <button class="codex-tab" data-tab="regions">✥ <span>Regions</span></button>
+        <button class="codex-tab" data-tab="armor">♜ <span>Armor Sets</span></button>
+        <button class="codex-tab" data-tab="factions">⚑ <span>Factions</span></button>
+        <button class="codex-tab" data-tab="lore">▤ <span>Lore</span></button>
+        <button class="codex-tab" data-tab="achievements">✧ <span>Achievements</span></button>
+      </nav>
+      <section class="codex-content">
+        <div class="codex-section-heading"><div><span class="codex-kicker" id="codexEyebrow">MILITARY REGISTER</span><h3 id="codexTitle">Units</h3></div><span class="codex-count" id="codexCount">0 DISCOVERED</span></div>
+        <div class="codex-workspace">
+          <aside class="codex-regions" id="unitRegions">
+            <div class="codex-subtitle">REGIONS</div>
+            <button class="region-filter selected" data-region="Europe">Europe</button>
+            <button class="region-filter" data-region="Asia">Asia</button>
+            <button class="region-filter" data-region="Africa">Africa</button>
+            <button class="region-filter" data-region="North America">North America</button>
+            <button class="region-filter" data-region="South America">South America</button>
+            <button class="region-filter" data-region="Oceania">Oceania</button>
+            <button class="region-filter" data-region="Antarctica">Antarctica</button>
+            <button class="region-filter unaffiliated" data-region="Unaffiliated">Unaffiliated</button>
+          </aside>
+          <div class="codex-grid-wrap">
+            <div class="codex-grid-label" id="gridLabel">EUROPE · UNIT REGISTER</div>
+            <div class="codex-grid" id="codexGrid" aria-live="polite"></div>
+            <div class="codex-empty" id="codexEmpty">No entries discovered yet.</div>
+          </div>
+          <aside class="codex-detail" id="codexDetail">
+            <div class="detail-ornament">✥</div><div class="detail-placeholder-title">ARCHIVE ENTRY</div>
+            <p>Select an entry to view its portrait, classification and historical record.</p>
+            <div class="detail-rule"></div><div class="detail-meta">TYPE · RANK · RARITY</div>
+            <div class="detail-placeholder-note">Historical notes and reference images will appear here as entries are added.</div>
+          </aside>
+        </div>
+      </section>
+    </div>
+    <footer class="codex-footer"><span>CALL TO ARMS</span><span>THE ARCHIVES ARE INCOMPLETE · MORE RECORDS TO COME</span></footer>
+  </div>
+</section>
 <section class="screen" id="continueScreen"><div class="dialog"><h2>Continue Campaign</h2><p id="continueText">Loading saved campaign…</p><button id="backContinue">Return to Main Menu</button></div></section>
 <div class="footer">A REALM DIVIDED · AN ARMY TO RAISE</div>
 <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
@@ -99,5 +188,30 @@ $("continueBtn").addEventListener("click",()=>{const save=getSave();if(save){$("
 $("beginBtn").addEventListener("click",()=>{localStorage.setItem("cta-save",JSON.stringify({started:true,location:"Opening Settlement",createdAt:new Date().toISOString()}));refresh();$("continueText").textContent="Your campaign has been initialized. The opening sequence and gameplay will be connected here.";show("continueScreen")});
 ["backNew","backCodex","backContinue"].forEach(id=>$(id).addEventListener("click",()=>show(null)));
 refresh();
+
+const codexTabs=[...document.querySelectorAll(".codex-tab")];
+const continentNames=["Europe","Asia","Africa","North America","South America","Oceania","Antarctica"];
+let currentCodexTab="units",currentCodexRegion="Europe";
+const tabLabels={units:["MILITARY REGISTER","Units"],regions:["GEOGRAPHICAL INDEX","Regions"],armor:["WARDROBE ARCHIVE","Armor Sets"],factions:["BANNERS & ALLEGIANCES","Factions"],lore:["HISTORICAL RECORDS","Lore"],achievements:["HONOURS & COMMENDATIONS","Achievements"]};
+function renderCodex(){
+ const [eyebrow,title]=tabLabels[currentCodexTab];$("codexEyebrow").textContent=eyebrow;$("codexTitle").textContent=title;
+ $("codexCount").textContent="0 DISCOVERED";
+ const regionPane=$("unitRegions"),grid=$("codexGrid"),empty=$("codexEmpty"),label=$("gridLabel");
+ grid.innerHTML="";empty.style.display="grid";
+ if(currentCodexTab==="units"){
+  regionPane.style.display="flex";regionPane.innerHTML='<div class="codex-subtitle">REGIONS</div>'+[...continentNames,"Unaffiliated"].map(n=>'<button class="region-filter '+(currentCodexRegion===n?'selected':'')+'" data-region="'+n+'">'+n+'</button>').join("");
+  label.textContent=currentCodexRegion.toUpperCase()+" · UNIT REGISTER";empty.textContent="No units discovered in this region yet.";
+  regionPane.querySelectorAll(".region-filter").forEach(b=>b.addEventListener("click",()=>{currentCodexRegion=b.dataset.region;renderCodex()}));
+ }else if(currentCodexTab==="regions"){
+  regionPane.style.display="none";label.textContent="CONTINENTAL INDEX";empty.style.display="none";
+  continentNames.forEach(n=>{const b=document.createElement("button");b.className="codex-tile";b.innerHTML="<span>"+n+"</span>";b.addEventListener("click",()=>{document.querySelectorAll(".codex-tile").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("codexDetail").innerHTML='<div class="detail-ornament">✥</div><div class="detail-placeholder-title">'+n.toUpperCase()+'</div><p>Regional records and location details will be added when this continent is developed.</p><div class="detail-rule"></div><div class="detail-meta">REGION INFORMATION PENDING</div>'});grid.appendChild(b)});
+ }else{
+  regionPane.style.display="none";label.textContent=title.toUpperCase()+" · COLLECTION";empty.textContent="No "+title.toLowerCase()+" discovered yet.";
+ }
+}
+codexTabs.forEach(b=>b.addEventListener("click",()=>{codexTabs.forEach(x=>x.classList.remove("active"));b.classList.add("active");currentCodexTab=b.dataset.tab;renderCodex()}));
+$("codexBtn").addEventListener("click",()=>{currentCodexTab="units";codexTabs.forEach(x=>x.classList.toggle("active",x.dataset.tab==="units"));renderCodex()});
+$("closeCodex").addEventListener("click",()=>show(null));
+renderCodex();
 </script>
 </body></html>
