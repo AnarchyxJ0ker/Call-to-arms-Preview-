@@ -84,6 +84,46 @@ button:disabled .ico{display:none}
 .codex-regions::-webkit-scrollbar,.codex-grid-wrap::-webkit-scrollbar,.codex-detail::-webkit-scrollbar,.codex-workspace::-webkit-scrollbar{width:9px;height:9px}
 .codex-regions::-webkit-scrollbar-track,.codex-grid-wrap::-webkit-scrollbar-track,.codex-detail::-webkit-scrollbar-track,.codex-workspace::-webkit-scrollbar-track{background:#d8c49e;border-left:1px solid #a17c4e}
 .codex-regions::-webkit-scrollbar-thumb,.codex-grid-wrap::-webkit-scrollbar-thumb,.codex-detail::-webkit-scrollbar-thumb,.codex-workspace::-webkit-scrollbar-thumb{background:linear-gradient(#a47a49,#684629);border:1px solid #e1c38d;border-radius:8px}
+
+/* Compendium artwork menu: the uploaded artwork is the actual interface backdrop. */
+.codex-screen{position:absolute;inset:0;display:none;place-items:center;padding:0;overflow:auto;background:#050b14;font-family:Georgia,"Times New Roman",serif}
+.codex-screen.active{display:grid}
+.codex-artboard{position:relative;width:min(100vw,177.7778vh);aspect-ratio:16/9;max-height:100dvh;margin:auto;overflow:hidden;background:#071426;isolation:isolate}
+.codex-backdrop{position:absolute;inset:0;background-image:url("file_00000000bae081f5be677e3920b66333.png");background-position:center;background-repeat:no-repeat;background-size:100% 100%;transition:background-image .15s ease}
+.codex-art-title{position:absolute;left:42%;top:16.4%;width:29%;height:6%;display:grid;place-items:center;color:#f4d99c;font:bold clamp(11px,1.5vw,24px) Georgia,serif;text-shadow:1px 2px 2px #160d05;pointer-events:none}
+.codex-art-tabs{position:absolute;left:1.7%;top:21.5%;width:17.7%;height:59%;display:flex;flex-direction:column;gap:1.2%;z-index:3}
+.codex-art-tab{flex:1;min-height:0;border:1px solid transparent;border-radius:5px;background:transparent;cursor:pointer}
+.codex-art-tab:hover,.codex-art-tab.active{background:rgba(245,190,92,.17);border:2px solid rgba(255,215,132,.8);box-shadow:0 0 12px rgba(246,190,91,.35),inset 0 0 10px rgba(246,190,91,.16)}
+.codex-unit-filters{position:absolute;left:22.4%;top:29.4%;width:17.1%;height:49.4%;display:flex;flex-direction:column;gap:1.1%;z-index:3}
+.codex-unit-filters button{flex:1;min-height:0;border:1px solid transparent;border-radius:4px;background:transparent;color:transparent;cursor:pointer}
+.codex-unit-filters button:hover,.codex-unit-filters button.selected{background:rgba(246,194,101,.2);border:2px solid rgba(255,218,145,.85);box-shadow:inset 0 0 12px rgba(255,224,155,.16)}
+.codex-unit-filters button.unaffiliated{position:absolute;top:103%;left:0;width:100%;height:12%;background:rgba(64,45,25,.85);border:1px solid #d6ad69;color:#f8dfae;font:bold clamp(8px,.85vw,14px) Georgia,serif}
+.codex-category-cover{display:none;position:absolute;left:22.2%;top:28.8%;width:17.6%;height:53.5%;z-index:2;border:3px ridge #a17b4b;background:linear-gradient(145deg,rgba(231,210,171,.98),rgba(199,170,122,.98));box-shadow:inset 0 0 0 2px rgba(90,59,30,.16);text-align:center;padding:3% 2%;color:#72502d;font:bold clamp(8px,.8vw,13px) Georgia,serif;letter-spacing:.14em}
+.codex-region-hotspots{display:none;position:absolute;left:22.1%;top:29.3%;width:51.2%;height:51.2%;z-index:3}
+.codex-region-hotspots button{position:absolute;width:24%;height:43%;border:2px solid transparent;border-radius:6px;background:transparent;cursor:pointer}
+.codex-region-hotspots button:hover,.codex-region-hotspots button.selected{border:3px solid #f5d18a;background:rgba(246,194,101,.15);box-shadow:0 0 15px rgba(255,218,145,.6)}
+.codex-region-hotspots button:nth-child(1){left:0;top:0}
+.codex-region-hotspots button:nth-child(2){left:25.2%;top:0}
+.codex-region-hotspots button:nth-child(3){left:50.4%;top:0}
+.codex-region-hotspots button:nth-child(4){left:75.6%;top:0}
+.codex-region-hotspots button:nth-child(5){left:0;top:49%}
+.codex-region-hotspots button:nth-child(6){left:25.2%;top:49%}
+.codex-region-hotspots button:nth-child(7){left:50.4%;top:49%}
+.codex-detail-overlay{position:absolute;left:74.2%;top:49.5%;width:22.1%;height:32.5%;z-index:4;overflow:auto;scroll-behavior:smooth;padding:1.1% 1.5%;color:#5b4228;text-align:center;background:rgba(224,201,160,.92);border:1px solid rgba(133,94,48,.55);font-family:Georgia,serif}
+.codex-detail-overlay h3{margin:0 0 4%;font-size:clamp(9px,1.05vw,17px);letter-spacing:.08em;color:#4b321c}
+.codex-detail-overlay p{margin:0;font-size:clamp(8px,.9vw,14px);line-height:1.45}
+.codex-detail-rule{width:76%;margin:5% auto;border-top:3px double #987348}
+.codex-detail-overlay span{font:bold clamp(7px,.7vw,11px) Georgia,serif;letter-spacing:.08em;color:#76552f}
+.codex-art-close{position:absolute;right:1.3%;top:10.4%;width:3.8%;height:7%;z-index:5;border:1px solid transparent;border-radius:4px;background:transparent;cursor:pointer}
+.codex-art-close:hover{border:2px solid #f7d48e;background:rgba(255,215,132,.2)}
+.codex-artboard.region-mode .codex-backdrop{background-image:url("file_00000000fe2c81f5bb040880537db5bb.png")}
+.codex-artboard.region-mode .codex-art-title{color:#f5dba4}
+.codex-artboard:not(.units-mode) .codex-unit-filters{display:none}
+.codex-artboard:not(.units-mode):not(.region-mode) .codex-category-cover{display:block}
+.codex-artboard.region-mode .codex-region-hotspots{display:block}
+.codex-artboard.region-mode .codex-detail-overlay{top:49.5%}
+@media(max-width:650px){.codex-screen{align-items:start}.codex-artboard{width:100vw;min-width:650px;max-height:none}.codex-screen{overflow:auto}.codex-art-title{font-size:13px}.codex-detail-overlay{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -136,47 +176,46 @@ button:disabled .ico{display:none}
 <div class="status" id="saveStatus">No saved campaign found</div></nav>
 <section class="screen" id="newScreen"><div class="dialog"><h2>A New Campaign</h2><p>The King's banners are rising over the English lands. Your home will not remain untouched. Gather your first recruit, build your Garrison and answer the call to arms.</p><p><small>Campaign introduction placeholder — story and character creation will be added next.</small></p><button id="beginBtn">Begin Campaign</button><button class="secondary" id="backNew">Return to Main Menu</button></div></section>
 <section class="screen codex-screen" id="codexScreen">
-  <div class="codex-shell">
-    <header class="codex-header">
-      <div><div class="codex-kicker">FIELD ARCHIVES · THE KNOWN WORLD</div><h2>THE COMPENDIUM</h2></div>
-      <button class="codex-close" id="closeCodex" aria-label="Return to main menu">✕</button>
-    </header>
-    <div class="codex-layout">
-      <nav class="codex-main-tabs" aria-label="Compendium categories">
-        <button class="codex-tab active" data-tab="units">⚔ <span>Units</span></button>
-        <button class="codex-tab" data-tab="regions">✥ <span>Regions</span></button>
-        <button class="codex-tab" data-tab="armor">♜ <span>Armor Sets</span></button>
-        <button class="codex-tab" data-tab="factions">⚑ <span>Factions</span></button>
-        <button class="codex-tab" data-tab="lore">▤ <span>Lore</span></button>
-        <button class="codex-tab" data-tab="achievements">✧ <span>Achievements</span></button>
-      </nav>
-      <section class="codex-content">
-        <div class="codex-section-heading"><div><span class="codex-kicker" id="codexEyebrow">MILITARY REGISTER</span><h3 id="codexTitle">Units</h3></div><span class="codex-count" id="codexCount">0 DISCOVERED</span></div>
-        <div class="codex-workspace">
-          <aside class="codex-regions" id="unitRegions">
-            <div class="codex-subtitle">REGIONS</div>
-            <button class="region-filter selected" data-region="Europe">Europe</button>
-            <button class="region-filter" data-region="Asia">Asia</button>
-            <button class="region-filter" data-region="Africa">Africa</button>
-            <button class="region-filter" data-region="North America">North America</button>
-            <button class="region-filter" data-region="South America">South America</button>
-            <button class="region-filter" data-region="Oceania">Oceania</button>
-            <button class="region-filter" data-region="Antarctica">Antarctica</button>
-            <button class="region-filter unaffiliated" data-region="Unaffiliated">Unaffiliated</button>
-          </aside>
-          <div class="codex-grid-wrap">
-            <div class="codex-grid-label" id="gridLabel">EUROPE · UNIT REGISTER</div>
-            <div class="codex-grid" id="codexGrid" aria-live="polite"></div>
-            <div class="codex-empty" id="codexEmpty">No entries discovered yet.</div>
-          </div>
-          <aside class="codex-detail" id="codexDetail">
-            <div class="detail-ornament">✥</div><div class="detail-placeholder-title">ARCHIVE ENTRY</div>
-            <p>Select an entry to view its portrait, classification and historical record.</p>
-            <div class="detail-rule"></div><div class="detail-meta">TYPE · RANK · RARITY</div>
-            <div class="detail-placeholder-note">Historical notes and reference images will appear here as entries are added.</div>
-          </aside>
-        </div>
-      </section>
+  <div class="codex-artboard" id="codexArtboard">
+    <div class="codex-backdrop" id="codexBackdrop"></div>
+    <div class="codex-art-title" id="codexArtTitle">Units</div>
+    <nav class="codex-art-tabs" aria-label="Compendium categories">
+      <button class="codex-art-tab active" data-tab="units" aria-label="Units"></button>
+      <button class="codex-art-tab" data-tab="armor" aria-label="Armor Sets"></button>
+      <button class="codex-art-tab" data-tab="regions" aria-label="Regions"></button>
+      <button class="codex-art-tab" data-tab="factions" aria-label="Factions"></button>
+      <button class="codex-art-tab" data-tab="lore" aria-label="Lore"></button>
+      <button class="codex-art-tab" data-tab="achievements" aria-label="Achievements"></button>
+    </nav>
+    <div class="codex-unit-filters" id="codexUnitFilters" aria-label="Filter units by region">
+      <button data-region="Europe" class="selected">Europe</button>
+      <button data-region="Asia">Asia</button>
+      <button data-region="Africa">Africa</button>
+      <button data-region="North America">North America</button>
+      <button data-region="South America">South America</button>
+      <button data-region="Oceania">Oceania</button>
+      <button data-region="Antarctica">Antarctica</button>
+      <button data-region="Unaffiliated" class="unaffiliated">Unaffiliated</button>
+    </div>
+    <div class="codex-category-cover" id="codexCategoryCover"><span id="codexCategoryLabel">COLLECTION</span></div>
+    <div class="codex-region-hotspots" id="codexRegionHotspots" aria-label="Choose a region">
+      <button data-region="Europe" aria-label="Europe"></button>
+      <button data-region="Asia" aria-label="Asia"></button>
+      <button data-region="Africa" aria-label="Africa"></button>
+      <button data-region="North America" aria-label="North America"></button>
+      <button data-region="South America" aria-label="South America"></button>
+      <button data-region="Oceania" aria-label="Oceania"></button>
+      <button data-region="Antarctica" aria-label="Antarctica"></button>
+    </div>
+    <div class="codex-detail-overlay" id="codexDetailOverlay" aria-live="polite">
+      <h3 id="codexDetailTitle">Archive Entry</h3>
+      <p id="codexDetailText">Select an entry to view its portrait, classification and historical record.</p>
+      <div class="codex-detail-rule"></div>
+      <span id="codexDetailMeta">TYPE · RANK · RARITY</span>
+    </div>
+    <button class="codex-art-close" id="closeCodex" aria-label="Return to main menu"></button>
+  </div>
+</section>
     </div>
     <footer class="codex-footer"><span>CALL TO ARMS</span><span>THE ARCHIVES ARE INCOMPLETE · MORE RECORDS TO COME</span></footer>
   </div>
@@ -198,28 +237,67 @@ $("beginBtn").addEventListener("click",()=>{localStorage.setItem("cta-save",JSON
 ["backNew","backCodex","backContinue"].forEach(id=>$(id).addEventListener("click",()=>show(null)));
 refresh();
 
-const codexTabs=[...document.querySelectorAll(".codex-tab")];
-const continentNames=["Europe","Asia","Africa","North America","South America","Oceania","Antarctica"];
+const codexTabs=[...document.querySelectorAll(".codex-art-tab")];
+const codexArtboard=$("codexArtboard");
+const codexBackdrop=$("codexBackdrop");
+const codexArtTitle=$("codexArtTitle");
+const codexUnitFilters=$("codexUnitFilters");
+const codexRegionHotspots=$("codexRegionHotspots");
+const codexCategoryLabel=$("codexCategoryLabel");
+const codexDetailTitle=$("codexDetailTitle");
+const codexDetailText=$("codexDetailText");
+const codexDetailMeta=$("codexDetailMeta");
+const codexTabsInfo={
+ units:["Units","MILITARY REGISTER","Select a unit to view its portrait, classification and historical record."],
+ armor:["Armor Sets","ARMOR COLLECTION","Armor set entries will appear here as they are added."],
+ regions:["Regions","GEOGRAPHICAL INDEX","Select a region to view its geographical information."],
+ factions:["Factions","BANNERS & ALLEGIANCES","Faction entries will appear here as they are added."],
+ lore:["Lore","HISTORICAL RECORDS","Lore entries will appear here as they are added."],
+ achievements:["Achievements","HONOURS & COMMENDATIONS","Achievement entries will appear here as they are added."]
+};
 let currentCodexTab="units",currentCodexRegion="Europe";
-const tabLabels={units:["MILITARY REGISTER","Units"],regions:["GEOGRAPHICAL INDEX","Regions"],armor:["WARDROBE ARCHIVE","Armor Sets"],factions:["BANNERS & ALLEGIANCES","Factions"],lore:["HISTORICAL RECORDS","Lore"],achievements:["HONOURS & COMMENDATIONS","Achievements"]};
+function updateCodexDetail(title,text,meta){
+ codexDetailTitle.textContent=title;
+ codexDetailText.textContent=text;
+ codexDetailMeta.textContent=meta;
+}
 function renderCodex(){
- const [eyebrow,title]=tabLabels[currentCodexTab];$("codexEyebrow").textContent=eyebrow;$("codexTitle").textContent=title;
- $("codexCount").textContent="0 DISCOVERED";
- const regionPane=$("unitRegions"),grid=$("codexGrid"),empty=$("codexEmpty"),label=$("gridLabel");
- grid.innerHTML="";empty.style.display="grid";
+ const [title,kicker,description]=codexTabsInfo[currentCodexTab];
+ codexArtTitle.textContent=title;
+ codexArtboard.classList.toggle("units-mode",currentCodexTab==="units");
+ codexArtboard.classList.toggle("region-mode",currentCodexTab==="regions");
+ codexTabs.forEach(b=>b.classList.toggle("active",b.dataset.tab===currentCodexTab));
+ codexCategoryLabel.textContent=kicker;
+ codexUnitFilters.querySelectorAll("button").forEach(b=>b.classList.toggle("selected",b.dataset.region===currentCodexRegion));
  if(currentCodexTab==="units"){
-  regionPane.style.display="flex";regionPane.innerHTML='<div class="codex-subtitle">REGIONS</div>'+[...continentNames,"Unaffiliated"].map(n=>'<button class="region-filter '+(currentCodexRegion===n?'selected':'')+'" data-region="'+n+'">'+n+'</button>').join("");
-  label.textContent=currentCodexRegion.toUpperCase()+" · UNIT REGISTER";empty.textContent="No units discovered in this region yet.";
-  regionPane.querySelectorAll(".region-filter").forEach(b=>b.addEventListener("click",()=>{currentCodexRegion=b.dataset.region;renderCodex()}));
+   updateCodexDetail("Select a Unit",description,"TYPE · RANK · RARITY");
  }else if(currentCodexTab==="regions"){
-  regionPane.style.display="none";label.textContent="CONTINENTAL INDEX";empty.style.display="none";
-  continentNames.forEach(n=>{const b=document.createElement("button");b.className="codex-tile";b.innerHTML="<span>"+n+"</span>";b.addEventListener("click",()=>{document.querySelectorAll(".codex-tile").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("codexDetail").innerHTML='<div class="detail-ornament">✥</div><div class="detail-placeholder-title">'+n.toUpperCase()+'</div><p>Regional records and location details will be added when this continent is developed.</p><div class="detail-rule"></div><div class="detail-meta">REGION INFORMATION PENDING</div>'});grid.appendChild(b)});
+   updateCodexDetail("Region Information",description,"GEOGRAPHY · SETTLEMENTS · LORE");
  }else{
-  regionPane.style.display="none";label.textContent=title.toUpperCase()+" · COLLECTION";empty.textContent="No "+title.toLowerCase()+" discovered yet.";
+   updateCodexDetail(title,description,"ARCHIVE COLLECTION");
  }
 }
-codexTabs.forEach(b=>b.addEventListener("click",()=>{codexTabs.forEach(x=>x.classList.remove("active"));b.classList.add("active");currentCodexTab=b.dataset.tab;renderCodex()}));
-$("codexBtn").addEventListener("click",()=>{currentCodexTab="units";codexTabs.forEach(x=>x.classList.toggle("active",x.dataset.tab==="units"));renderCodex()});
+codexTabs.forEach(b=>b.addEventListener("click",()=>{currentCodexTab=b.dataset.tab;renderCodex()}));
+codexUnitFilters.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+ currentCodexRegion=b.dataset.region;
+ codexUnitFilters.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===b));
+ updateCodexDetail(currentCodexRegion,"No unit entries have been added for this region yet.","REGIONAL UNIT REGISTER");
+}));
+const regionDescriptions={
+ Europe:"The western continent: a patchwork of kingdoms, fortified towns and contested borders.",
+ Asia:"A vast eastern continent of ancient trade routes, powerful realms and varied landscapes.",
+ Africa:"A continent of deserts, fertile riverlands, forests and thriving coastal settlements.",
+ "North America":"A northern continent of broad forests, plains, mountain ranges and distant settlements.",
+ "South America":"A southern continent of dense forests, high mountains and long river systems.",
+ Oceania:"An ocean-spanning region of islands, maritime routes and remote communities.",
+ Antarctica:"A frozen southern landmass. Detailed settlement and campaign records are not yet available."
+};
+codexRegionHotspots.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+ const region=b.dataset.region;
+ codexRegionHotspots.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===b));
+ updateCodexDetail(region,regionDescriptions[region],"REGION INFORMATION");
+}));
+$("codexBtn").addEventListener("click",()=>{currentCodexTab="units";currentCodexRegion="Europe";renderCodex()});
 $("closeCodex").addEventListener("click",()=>show(null));
 renderCodex();
 </script>
