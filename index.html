@@ -122,6 +122,15 @@ button:disabled .ico{display:none}
 .codex-artboard:not(.units-mode):not(.region-mode) .codex-category-cover{display:block}
 .codex-artboard.region-mode .codex-region-hotspots{display:block}
 .codex-artboard.region-mode .codex-detail-overlay{top:49.5%}
+/* Keep the artwork visually clean: controls remain clickable but do not draw UI over it. */
+.codex-art-title,.codex-detail-overlay,.codex-art-close{display:none!important}
+.codex-art-tab,.codex-art-tab:hover,.codex-art-tab.active,
+.codex-unit-filters button,.codex-unit-filters button:hover,.codex-unit-filters button.selected,
+.codex-region-hotspots button,.codex-region-hotspots button:hover,.codex-region-hotspots button.selected{
+  border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;
+}
+.codex-unit-filters button{color:transparent!important}
+.codex-artboard{cursor:default}
 @media(max-width:650px){.codex-screen{align-items:start}.codex-artboard{width:100vw;min-width:650px;max-height:none}.codex-screen{overflow:auto}.codex-art-title{font-size:13px}.codex-detail-overlay{font-size:10px}}
 
 </style>
@@ -195,7 +204,6 @@ button:disabled .ico{display:none}
       <button data-region="South America">South America</button>
       <button data-region="Oceania">Oceania</button>
       <button data-region="Antarctica">Antarctica</button>
-      <button data-region="Unaffiliated" class="unaffiliated">Unaffiliated</button>
     </div>
     <div class="codex-category-cover" id="codexCategoryCover"><span id="codexCategoryLabel">COLLECTION</span></div>
     <div class="codex-region-hotspots" id="codexRegionHotspots" aria-label="Choose a region">
