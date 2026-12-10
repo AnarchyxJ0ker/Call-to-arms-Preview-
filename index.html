@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call to Arms</title>
+<style>
+:root{--gold:#d6a65d;--gold2:#8b5c2d;--steel:#626d78;--ink:#090e19;--panel:#111722}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#07101d;color:#f0dfbd;font-family:Georgia,"Times New Roman",serif}
+body{min-height:100vh;display:grid;place-items:center;padding:14px}
+.frame{position:relative;width:min(1500px,100%);min-height:min(850px,94vh);overflow:hidden;border:5px ridge #9b713e;outline:1px solid #e3bd7c;box-shadow:0 0 0 8px #17130f,0 18px 70px #000;background:#06152a}
+.map{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at 52% 48%,#16436a 0,#082744 52%,#061326 100%)}
+.map svg{width:100%;height:100%;display:block}
+.map:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,8,17,.75),transparent 42%),linear-gradient(0deg,rgba(2,8,16,.25),transparent 35%);pointer-events:none}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#d9c08a 0.7px,transparent .8px);background-size:5px 5px;mix-blend-mode:soft-light}
+.crest{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:14px;padding:10px 22px 10px 12px;background:linear-gradient(110deg,#10151f,#20242b);border:3px ridge var(--gold2);box-shadow:0 4px 12px #000b}
+.lion{width:60px;height:65px;display:grid;place-items:center;background:linear-gradient(145deg,#9e713a,#4c2c18);border:2px solid #d8ad69;color:#f5d18a;font-size:39px;text-shadow:2px 2px #34200f}
+h1{margin:0;color:#e6b86e;font-size:clamp(25px,4vw,54px);font-weight:normal;letter-spacing:.07em;text-shadow:2px 3px #392412,0 0 12px #d69b48}
+.tagline{font:11px Georgia,serif;letter-spacing:.22em;color:#c4b18e;margin-top:4px}
+.compass{position:absolute;right:35px;top:25px;width:94px;height:94px;border:2px solid #b88748;border-radius:50%;display:grid;place-items:center;color:#e3b96e;text-shadow:1px 2px #24170c;background:#07142688;box-shadow:0 0 0 4px #18263a88}
+.compass:before{content:"✦";font-size:56px;position:absolute;color:#d6a45b}.compass span{position:absolute;top:-22px;font-size:14px}
+.menu{position:absolute;left:30px;bottom:32px;width:min(330px,calc(100% - 60px));padding:12px;background:linear-gradient(145deg,#111a28f2,#080e18f5);border:4px ridge #9d713d;box-shadow:0 8px 24px #000b,inset 0 0 0 1px #d8b16e55}
+.menu:before{content:"";position:absolute;inset:5px;border:1px solid #b8894b55;pointer-events:none}
+.menu-label{text-align:center;color:#c99a55;font-size:12px;letter-spacing:.25em;margin:4px 0 12px}
+button{position:relative;width:100%;margin:5px 0;padding:15px 14px;background:linear-gradient(#252c35,#101722);border:3px ridge #a47742;color:#f0d4a0;font:20px Georgia,serif;text-align:left;cursor:pointer;text-shadow:1px 2px #000;box-shadow:inset 0 0 0 1px #e4bc7950;transition:filter .15s,transform .15s,background .15s}
+button .ico{display:inline-block;width:38px;color:#e4b86f;font-size:22px;text-align:center;margin-right:10px}
+button:hover:not(:disabled),button:focus-visible{filter:brightness(1.35);transform:translateX(4px);background:linear-gradient(#41434a,#1a202a);outline:1px solid #f0cf91}
+button:disabled{cursor:not-allowed;color:#73777c;border-color:#555b62;background:linear-gradient(#20242a,#11151a);box-shadow:none;text-shadow:none}
+button:disabled .ico{color:#6d737a}
+.status{min-height:18px;text-align:center;color:#a9a49a;font:12px Georgia,serif;margin:4px 0 0}
+.corner{position:absolute;width:28px;height:28px;border:2px solid #c09351;opacity:.9}.tl{top:8px;left:8px}.tr{top:8px;right:8px}.bl{bottom:8px;left:8px}.br{bottom:8px;right:8px}
+.screen{position:absolute;inset:0;display:none;place-items:center;background:#060c16d9;padding:24px}.screen.active{display:grid}.dialog{width:min(560px,100%);padding:28px;background:linear-gradient(145deg,#1c2633,#0b111b);border:4px ridge #a77a43;box-shadow:0 12px 40px #000;color:#ead7b6;text-align:center}.dialog h2{color:#e2b56d;font-weight:normal;font-size:32px;margin:0 0 12px}.dialog p{line-height:1.6;color:#c6c0b5}.dialog button{text-align:center}.dialog .secondary{font-size:16px}
+.footer{position:absolute;right:24px;bottom:18px;color:#b6a27f;font-size:10px;letter-spacing:.2em;text-shadow:1px 2px #000}
+@media(max-width:650px){.frame{min-height:94vh}.crest{left:14px;top:16px;padding:7px 12px 7px 8px}.lion{width:43px;height:48px;font-size:28px}h1{font-size:25px}.tagline{font-size:8px}.compass{right:18px;top:90px;width:60px;height:60px}.compass:before{font-size:38px}.menu{left:14px;bottom:18px;width:calc(100% - 28px)}button{padding:12px;font-size:18px}.footer{display:none}}
+</style>
+</head>
+<body>
+<main class="frame" aria-label="Call to Arms main menu">
+<div class="map" aria-hidden="true">
+<svg viewBox="0 0 1500 850" preserveAspectRatio="xMidYMid slice">
+<defs>
+<pattern id="sea" width="46" height="32" patternUnits="userSpaceOnUse"><path d="M2 13q9-7 18 0t18 0M8 27q8-5 16 0" fill="none" stroke="#39719a" stroke-width="2" opacity=".5"/></pattern>
+<pattern id="forest" width="22" height="20" patternUnits="userSpaceOnUse"><path d="M11 1L3 14h16z" fill="#1c633e" stroke="#0d392e" stroke-width="2"/><path d="M11 8v9" stroke="#927448" stroke-width="2"/></pattern>
+<pattern id="mountain" width="48" height="38" patternUnits="userSpaceOnUse"><path d="M2 34L19 4l9 14 8-9 11 25z" fill="#78818a" stroke="#333d49" stroke-width="3"/><path d="M14 13l5-9 6 9-5-2z" fill="#e3e2d6"/></pattern>
+<pattern id="desert" width="30" height="20" patternUnits="userSpaceOnUse"><path d="M0 15q8-7 16 0t16 0" fill="none" stroke="#bd9250" stroke-width="2" opacity=".55"/></pattern>
+</defs>
+<rect width="1500" height="850" fill="#082744"/><rect width="1500" height="850" fill="url(#sea)" opacity=".7"/>
+<!-- Continents: deliberately recognisable world silhouettes -->
+<g stroke="#d1a65d" stroke-width="8" stroke-linejoin="round">
+<path d="M85 205l42-70 90-38 56 15 35-34 87 16 34 48-18 44 34 35-19 58-56 21-28 70-48 25-20 74-57 24-38-40-51-12-41-54-49-12-25-70z" fill="#58854a"/>
+<path d="M330 435l47 18 44 55-10 81-32 83-27 95-35 42-25-52-4-74-30-71 18-82z" fill="#6e8d45"/>
+<path d="M555 135l65-49 93 9 48 42 91-7 58 39 75-12 59 36 42 75-27 55-66 9-22 50-62 13-37-30-42 19-48-30-38 20-39-34-43 8-28-46-61-1-36-58-56-28z" fill="#5d8d4d"/>
+<path d="M665 366l72-22 88 20 55 65-8 86-44 88-50 67-51-16-23-76-44-58-18-85z" fill="#b18a48"/>
+<path d="M850 135l96-44 108 20 94-21 115 38 76 70-33 67-78 18-40 65-65 1-37-43-67 13-48-31-65 17-52-48z" fill="#628e4b"/>
+<path d="M1050 352l70-26 77 38 51 78-28 80-61 43-62-25-38-72z" fill="#65934e"/>
+<path d="M1255 535l95-38 78 28 41 62-30 72-93 36-78-33-36-59z" fill="#b47e42"/>
+<path d="M1360 724l40-23 48 13 17 35-38 27-50-12z" fill="#b77d43"/>
+<path d="M540 80l25-36 36-10 29 22-13 41-40 13z" fill="#d6e0df"/>
+<path d="M590 5l220-3 40 50-56 40-80-17-75 25-64-30z" fill="#d7e2df"/>
+</g>
+<g opacity=".9">
+<path d="M112 190l140-55 95 36 30 80-90 38-34 94-70 7-55-77z" fill="url(#mountain)"/>
+<path d="M602 165l120-30 120 42 65 68-70 38-104-27-95 28-75-52z" fill="url(#forest)"/>
+<path d="M875 160l200-30 180 45-70 75-110-22-82 52-100-40z" fill="url(#forest)"/>
+<path d="M675 370l130-20 94 80-45 95-100-12-92-64z" fill="url(#desert)"/>
+<path d="M710 510l90 30 70 75-55 90-62-38-25-70z" fill="url(#forest)"/>
+<path d="M1260 548l110-35 80 55-60 60-105 24z" fill="url(#desert)"/>
+<path d="M930 315l120-30 60 35-38 70-110 12-70-35z" fill="url(#mountain)"/>
+</g>
+<!-- coast details and rivers -->
+<g fill="none" stroke-linecap="round"><g stroke="#7bc0c0" stroke-width="5" opacity=".75"><path d="M620 150q-30 65 8 100t-10 100 22 80"/><path d="M800 220q-55 70-20 112t-25 86 10 90"/><path d="M1020 175q-35 70-5 112t-35 80"/><path d="M380 230q40 55 20 100t30 80"/></g><g stroke="#d8b879" stroke-width="3" stroke-dasharray="8 12" opacity=".75"><path d="M190 250Q350 300 420 530"/><path d="M620 170Q790 280 870 460"/><path d="M880 240Q1110 280 1280 570"/></g></g>
+<!-- cities and route markers -->
+<g fill="#c98b48" stroke="#33281c" stroke-width="3"><g transform="translate(830 310)"><path d="M-20 10v-26l20-17 20 17v26z"/><path d="M-8 10v-22h16v22z" fill="#d7c39b"/></g><g transform="translate(675 255)"><path d="M-17 8v-24l17-16 17 16V8z"/></g><g transform="translate(1000 260)"><path d="M-18 8v-24l18-15 18 15V8z"/></g><g transform="translate(380 330)"><path d="M-18 8v-24l18-15 18 15V8z"/></g><g transform="translate(1290 590)"><path d="M-18 8v-24l18-15 18 15V8z"/></g><g transform="translate(760 550)"><path d="M-18 8v-24l18-15 18 15V8z"/></g></g>
+<!-- clouds -->
+<g fill="#dce1df" opacity=".82"><g transform="translate(80 70)"><ellipse cx="40" cy="20" rx="52" ry="15"/><circle cx="22" cy="12" r="19"/><circle cx="48" cy="7" r="23"/></g><g transform="translate(1310 180)"><ellipse cx="40" cy="20" rx="52" ry="15"/><circle cx="22" cy="12" r="19"/><circle cx="48" cy="7" r="23"/></g><g transform="translate(560 760)"><ellipse cx="40" cy="20" rx="52" ry="15"/><circle cx="22" cy="12" r="19"/><circle cx="48" cy="7" r="23"/></g></g>
+</svg>
+</div><div class="grain"></div>
+<div class="crest"><div class="lion">♌</div><div><h1>CALL TO ARMS</h1><div class="tagline">BUILD YOUR GARRISON · MAKE HISTORY</div></div></div>
+<div class="compass"><span>N</span></div>
+<nav class="menu" id="mainMenu"><div class="menu-label">✦ &nbsp; MAIN MENU &nbsp; ✦</div>
+<button id="continueBtn" disabled><span class="ico">▶</span>Continue Game</button>
+<button id="newBtn"><span class="ico">⚔</span>Start New</button>
+<button id="codexBtn"><span class="ico">▤</span>Compendium</button>
+<div class="status" id="saveStatus">No saved campaign found</div></nav>
+<section class="screen" id="newScreen"><div class="dialog"><h2>A New Campaign</h2><p>The King's banners are rising over the English lands. Your home will not remain untouched. Gather your first recruit, build your Garrison and answer the call to arms.</p><p><small>Campaign introduction placeholder — story and character creation will be added next.</small></p><button id="beginBtn">Begin Campaign</button><button class="secondary" id="backNew">Return to Main Menu</button></div></section>
+<section class="screen" id="codexScreen"><div class="dialog"><h2>The Compendium</h2><p>Your field guide to the soldiers, regions and doctrines of the known world.</p><p><small>The full region selector, unit grid and historical entries will be built next.</small></p><button id="backCodex">Return to Main Menu</button></div></section>
+<section class="screen" id="continueScreen"><div class="dialog"><h2>Continue Campaign</h2><p id="continueText">Loading saved campaign…</p><button id="backContinue">Return to Main Menu</button></div></section>
+<div class="footer">A REALM DIVIDED · AN ARMY TO RAISE</div>
+<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const screens=["newScreen","codexScreen","continueScreen"];
+function show(id){screens.forEach(s=>$(s).classList.remove("active"));if(id)$(id).classList.add("active");$("mainMenu").style.display=id?"none":"block";}
+function getSave(){try{return JSON.parse(localStorage.getItem("cta-save")||"null")}catch{return null}}
+function refresh(){const save=getSave();$("continueBtn").disabled=!save;$("saveStatus").textContent=save?"Saved campaign available":"No saved campaign found";}
+$("newBtn").addEventListener("click",()=>show("newScreen"));
+$("codexBtn").addEventListener("click",()=>show("codexScreen"));
+$("continueBtn").addEventListener("click",()=>{const save=getSave();if(save){$("continueText").textContent="Campaign save found. The playable campaign will be connected here.";show("continueScreen")}});
+$("beginBtn").addEventListener("click",()=>{localStorage.setItem("cta-save",JSON.stringify({started:true,location:"Opening Settlement",createdAt:new Date().toISOString()}));refresh();$("continueText").textContent="Your campaign has been initialized. The opening sequence and gameplay will be connected here.";show("continueScreen")});
+["backNew","backCodex","backContinue"].forEach(id=>$(id).addEventListener("click",()=>show(null)));
+refresh();
+</script>
+</body></html>
